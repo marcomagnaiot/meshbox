@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Literal
@@ -797,7 +796,9 @@ class Processor:
         if not c.is_public or not wp.id:
             return
         expire = float(wp.expire) if wp.expire else None
-        if expire is not None and expire <= time.time():
+        # Vencido al llegar (así borran las apps un waypoint). Se compara con la hora del paquete,
+        # no con la del reloj: al reproducir una grabación vieja, el waypoint vale en su momento.
+        if expire is not None and expire <= c.now:
             self.writer.enqueue("waypoint_delete", {"id": wp.id})
             self.bus.publish(WaypointChanged(waypoint={"id": wp.id}, deleted=True))
             return

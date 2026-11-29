@@ -4,6 +4,8 @@
 	import Bell from '@lucide/svelte/icons/bell';
 	import ChartColumn from '@lucide/svelte/icons/chart-column';
 	import Contrast from '@lucide/svelte/icons/contrast';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import FileText from '@lucide/svelte/icons/file-text';
 	import Info from '@lucide/svelte/icons/info';
 	import Languages from '@lucide/svelte/icons/languages';
 	import List from '@lucide/svelte/icons/list';
@@ -15,6 +17,7 @@
 	import { goto } from '$app/navigation';
 	import { fmt } from '$lib/i18n/fmt.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { isExternal } from '$lib/links';
 	import { m } from '$lib/paraglide/messages';
 	import { clock } from '$lib/stores/clock.svelte';
 	import { live } from '$lib/stores/live.svelte';
@@ -50,6 +53,14 @@
 		ui.paletteOpen = false;
 		search = '';
 		void goto(href);
+	}
+
+	/** Enlace destacado: lo de afuera en otra pestaña, una página propia con navegación completa. */
+	function open(url: string) {
+		ui.paletteOpen = false;
+		search = '';
+		if (isExternal(url)) window.open(url, '_blank', 'noopener,noreferrer');
+		else window.location.assign(url);
 	}
 
 	function act(fn: () => void) {
@@ -88,6 +99,17 @@
 									<Command.Item class="menu-item" value={p.label} onSelect={() => go(p.href)}>
 										<p.icon size={18} aria-hidden="true" />
 										{p.label}
+									</Command.Item>
+								{/each}
+								{#each site.data.links ?? [] as link, i (i)}
+									{@const Icon = isExternal(link.url) ? ExternalLink : FileText}
+									<Command.Item
+										class="menu-item"
+										value={`${link.label} ${i}`}
+										onSelect={() => open(link.url)}
+									>
+										<Icon size={18} aria-hidden="true" />
+										{link.label}
 									</Command.Item>
 								{/each}
 							</Command.GroupItems>

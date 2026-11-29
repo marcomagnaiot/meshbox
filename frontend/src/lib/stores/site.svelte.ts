@@ -28,6 +28,7 @@ export const FALLBACK_SITE: Site = {
 	},
 	notice: [],
 	join: null,
+	links: [],
 	public_channels: [],
 	timezone: 'America/Argentina/Buenos_Aires',
 	language: 'es',

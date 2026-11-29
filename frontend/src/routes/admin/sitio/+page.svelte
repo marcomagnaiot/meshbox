@@ -1,10 +1,11 @@
 <!--
   Sitio y mapa (18.2): nombre, descripción, logo (PNG o WebP), color de acento, idioma, capa por
   defecto, satélite, centro y límites, capas de datos, umbrales de estado, aviso de privacidad
-  (Markdown), ficha «Cómo conectarse» y extracto del mapa base.
+  (Markdown), enlaces destacados de la barra, ficha «Cómo conectarse» y extracto del mapa base.
 -->
 <script lang="ts">
 	import ImageUp from '@lucide/svelte/icons/image-up';
+	import Plus from '@lucide/svelte/icons/plus';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { onMount } from 'svelte';
 	import * as adminApi from '$lib/admin/api';
@@ -128,6 +129,12 @@
 		const [lat, lon] = center;
 		if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) e.center = m.adm_field_invalid();
 		if (zoom === null || zoom < 1 || zoom > 18) e.zoom = m.adm_field_invalid();
+		form.links.forEach((l, i) => {
+			if (!l.label.trim()) e[`links.${i}.label`] = m.adm_required();
+			const url = l.url.trim();
+			if (!/^https?:\/\/./i.test(url) && !(url.startsWith('/') && !url.startsWith('//')))
+				e[`links.${i}.url`] = m.adm_links_url_invalid();
+		});
 		if (
 			activeMin === null ||
 			recentMin === null ||
@@ -370,6 +377,44 @@
 				{#if errors.status_thresholds}<p class="adm-note danger">{errors.status_thresholds}</p>{/if}
 			</Panel>
 
+			<Panel title={m.adm_links()} description={m.adm_links_desc()}>
+				<div class="adm-stack">
+					{#each form.links as link, i (i)}
+						<div class="link-row">
+							<TextField
+								label={m.adm_links_label()}
+								bind:value={link.label}
+								maxlength={60}
+								error={errors[`links.${i}.label`]}
+							/>
+							<TextField
+								label={m.adm_links_url()}
+								hint={i === 0 ? m.adm_links_url_hint() : undefined}
+								bind:value={link.url}
+								maxlength={500}
+								mono
+								error={errors[`links.${i}.url`]}
+							/>
+							<Button
+								size="sm"
+								variant="ghost"
+								icon={Trash2}
+								aria-label={m.adm_links_delete({ label: link.label || String(i + 1) })}
+								onclick={() => form && form.links.splice(i, 1)}
+							/>
+						</div>
+					{/each}
+					<div>
+						<Button
+							size="sm"
+							icon={Plus}
+							onclick={() => form && form.links.push({ label: '', url: '' })}
+							>{m.adm_links_add()}</Button
+						>
+					</div>
+				</div>
+			</Panel>
+
 			<Panel title={m.adm_join()} description={m.adm_join_desc()}>
 				<div class="adm-stack">
 					<Toggle label={m.adm_join_enabled()} bind:checked={form.join.enabled} />
@@ -512,6 +557,30 @@
 	.logo-preview img {
 		max-width: 56px;
 		max-height: 56px;
+	}
+
+	.link-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+		align-items: start;
+		gap: 10px;
+	}
+
+	.link-row :global(.btn) {
+		margin-top: 26px;
+	}
+
+	@media (max-width: 640px) {
+		.link-row {
+			grid-template-columns: minmax(0, 1fr);
+			padding-bottom: 10px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.link-row :global(.btn) {
+			margin-top: 0;
+			justify-self: start;
+		}
 	}
 
 	.sticky {

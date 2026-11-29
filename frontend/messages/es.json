@@ -1955,5 +1955,14 @@
 	"adm_dev_unsupported": "Este navegador no admite notificaciones push.",
 	"adm_dev_unavailable": "El equipo no tiene las claves para mandar notificaciones push.",
 	"adm_dev_install": "Instalar el panel",
-	"adm_dev_install_hint": "Queda como una app en el celular, aparte del mapa."
+	"adm_dev_install_hint": "Queda como una app en el celular, aparte del mapa.",
+	"nav_featured": "Enlaces destacados",
+	"adm_links": "Enlaces destacados",
+	"adm_links_desc": "Aparecen en la barra de arriba del sitio y, en el celular, en el menú Más. Sirven para un informe publicado como página propia, el grupo de la red o cualquier otra dirección.",
+	"adm_links_label": "Texto",
+	"adm_links_url": "Dirección",
+	"adm_links_url_hint": "Una página del sitio (/informe/) o una dirección completa (https://…)",
+	"adm_links_url_invalid": "Tiene que empezar con / o con https://",
+	"adm_links_add": "Agregar enlace",
+	"adm_links_delete": "Quitar el enlace {label}"
 }

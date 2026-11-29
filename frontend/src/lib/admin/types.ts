@@ -500,6 +500,7 @@ export type SiteSettings = Required<
 	bounds: number[] | null;
 	status_thresholds: { active_s: number; recent_s: number; late_s: number };
 	join: JoinSettings;
+	links: { label: string; url: string }[];
 };
 
 export type JoinSettings = Required<Omit<Schemas['JoinSettings'], 'frequency_mhz'>> & {

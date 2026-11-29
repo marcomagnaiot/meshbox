@@ -1,13 +1,16 @@
 <!--
-  Barra superior (PC y tableta): marca, buscador, paleta de comandos, datos para conectarse a la
-  red (si quien administra los cargó), Acerca y apariencia.
+  Barra superior (PC y tableta): marca, buscador, paleta de comandos, enlaces destacados, datos
+  para conectarse a la red (si quien administra los cargó), Acerca y apariencia.
 -->
 <script lang="ts">
 	import Command from '@lucide/svelte/icons/command';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import FileText from '@lucide/svelte/icons/file-text';
 	import Info from '@lucide/svelte/icons/info';
 	import RadioTower from '@lucide/svelte/icons/radio-tower';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { joinSummary } from '$lib/join';
+	import { isExternal, linkAttrs } from '$lib/links';
 	import { page } from '$app/state';
 	import { m } from '$lib/paraglide/messages';
 	import { site } from '$lib/stores/site.svelte';
@@ -22,6 +25,7 @@
 
 	let { searchInput = $bindable(null), compact = false }: Props = $props();
 	const join = $derived(site.data.join ? joinSummary(site.data.join, i18n.locale) : '');
+	const featured = $derived(site.data.links ?? []);
 </script>
 
 <header class="topbar glass glass-text" class:compact>
@@ -41,6 +45,19 @@
 		<span class="sr-only">{m.palette_open()}</span>
 		{#if !compact}<kbd>Ctrl K</kbd>{/if}
 	</button>
+	{#if featured.length}
+		<nav class="featured" aria-label={m.nav_featured()}>
+			{#each featured as link, i (i)}
+				{@const Icon = isExternal(link.url) ? ExternalLink : FileText}
+				<a href={link.url} class="link feat" title={link.label} {...linkAttrs(link.url)}>
+					<Icon size={18} aria-hidden="true" />
+					{#if compact}<span class="sr-only">{link.label}</span>{:else}<span class="feat-text"
+							>{link.label}</span
+						>{/if}
+				</a>
+			{/each}
+		</nav>
+	{/if}
 	<nav class="links" aria-label={m.nav_sections()}>
 		{#if join}
 			<a
@@ -133,6 +150,23 @@
 
 	.join {
 		min-width: 0;
+	}
+
+	.featured {
+		display: flex;
+		min-width: 0;
+		gap: 2px;
+	}
+
+	.feat {
+		min-width: 0;
+		color: var(--accent-text, var(--text-1));
+	}
+
+	.feat-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.join-text {

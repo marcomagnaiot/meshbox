@@ -111,6 +111,7 @@ def site_payload(ctx: Any) -> dict[str, Any]:
         },
         "notice": to_blocks(s.notice_md),
         "join": _join(s),
+        "links": [link.model_dump() for link in s.links],
         "public_channels": ctx.state.public_channel_names(),
         "timezone": ctx.cfg.site.timezone,
         "language": s.default_language,

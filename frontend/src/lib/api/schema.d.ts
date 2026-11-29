@@ -1070,6 +1070,84 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Info
+         * @description Si el equipo puede mandar push y la clave pública para suscribirse.
+         */
+        get: operations["info_api_v1_admin_notifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Device */
+        put: operations["put_device_api_v1_admin_notifications_device_put"];
+        post?: never;
+        /** Delete Device */
+        delete: operations["delete_device_api_v1_admin_notifications_device_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/device/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Device State
+         * @description Lo que recibe este equipo (POST: la dirección de la suscripción es larga).
+         */
+        post: operations["device_state_api_v1_admin_notifications_device_state_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/notifications/device/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Device
+         * @description Manda un aviso de prueba solo a este equipo.
+         */
+        post: operations["test_device_api_v1_admin_notifications_device_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/packets": {
         parameters: {
             query?: never;
@@ -2921,6 +2999,23 @@ export type components = {
              */
             confirm_danger: boolean;
         };
+        /** DeviceIn */
+        DeviceIn: {
+            /**
+             * Alerts
+             * @default true
+             */
+            alerts: boolean;
+            /** Endpoint */
+            endpoint: string;
+            keys: components["schemas"]["Keys"];
+            /**
+             * Messages
+             * @default dm
+             * @enum {string}
+             */
+            messages: "off" | "dm" | "all";
+        };
         /** DisconnectIn */
         DisconnectIn: {
             /**
@@ -2938,6 +3033,11 @@ export type components = {
              * @default false
              */
             delete_tunnel: boolean;
+        };
+        /** EndpointIn */
+        EndpointIn: {
+            /** Endpoint */
+            endpoint: string;
         };
         /** EnvValues */
         EnvValues: {
@@ -3869,6 +3969,11 @@ export type components = {
             /** Languages */
             languages: string[];
             layers: components["schemas"]["MapLayers"];
+            /**
+             * Links
+             * @description enlaces destacados de la barra del sitio
+             */
+            links?: components["schemas"]["SiteLinkOut"][];
             /** Logo Url */
             logo_url: string | null;
             /** Name */
@@ -3922,6 +4027,26 @@ export type components = {
              */
             zoom: number;
         };
+        /**
+         * SiteLink
+         * @description Enlace destacado de la barra del sitio: una página propia (ADR 0021) o una dirección.
+         */
+        SiteLink: {
+            /** Label */
+            label: string;
+            /** Url */
+            url: string;
+        };
+        /** SiteLinkOut */
+        SiteLinkOut: {
+            /** Label */
+            label: string;
+            /**
+             * Url
+             * @description https://… o una ruta del sitio (/…)
+             */
+            url: string;
+        };
         /** SiteSettings */
         SiteSettings: {
             /**
@@ -3956,6 +4081,8 @@ export type components = {
              */
             description: string;
             join?: components["schemas"]["JoinSettings"];
+            /** Links */
+            links?: components["schemas"]["SiteLink"][];
             /**
              * Links Layer
              * @default true
@@ -6234,6 +6361,156 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["PurgeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    info_api_v1_admin_notifications_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    put_device_api_v1_admin_notifications_device_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_device_api_v1_admin_notifications_device_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndpointIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    device_state_api_v1_admin_notifications_device_state_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndpointIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_device_api_v1_admin_notifications_device_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndpointIn"];
             };
         };
         responses: {

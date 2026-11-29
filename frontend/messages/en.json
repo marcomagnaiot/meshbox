@@ -1955,5 +1955,14 @@
 	"adm_dev_unsupported": "This browser does not support push notifications.",
 	"adm_dev_unavailable": "The server has no keys to send push notifications.",
 	"adm_dev_install": "Install the panel",
-	"adm_dev_install_hint": "It stays as an app on the phone, separate from the map."
+	"adm_dev_install_hint": "It stays as an app on the phone, separate from the map.",
+	"nav_featured": "Featured links",
+	"adm_links": "Featured links",
+	"adm_links_desc": "Shown in the site's top bar and, on phones, in the More menu. Use them for a report published as a custom page, the network's group or any other address.",
+	"adm_links_label": "Text",
+	"adm_links_url": "Address",
+	"adm_links_url_hint": "A page of the site (/report/) or a full address (https://…)",
+	"adm_links_url_invalid": "It must start with / or https://",
+	"adm_links_add": "Add link",
+	"adm_links_delete": "Remove link {label}"
 }

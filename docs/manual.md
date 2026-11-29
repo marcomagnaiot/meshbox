@@ -427,6 +427,8 @@ Nombre, descripción, logo, color de acento, capa por defecto, centro y límites
 
 ![Sitio y mapa](manual/img/panel-sitio.jpg)
 
+**Enlaces destacados** pone enlaces en la barra de arriba del sitio, al lado del buscador, y en el celular en el menú **Más**. Cada uno lleva un texto y una dirección: una página del sitio, como un informe publicado en las páginas propias (`/informe/`), o una dirección completa (`https://…`), que se abre en otra pestaña. En la tableta se ve solo el ícono, con el texto al pasar el mouse.
+
 **Cómo conectarse** publica los datos de radio de la red para quien llega con un equipo nuevo: región, preset, slot y frecuencia, nombre del canal primario (vacío es el de fábrica del preset), rol recomendado, límite de saltos, contacto y notas. Con **Publicar la ficha** encendida, la barra del sitio muestra la línea corta (por ejemplo «ANZ · MediumFast · 926,125 MHz») y lleva a la página **Cómo conectarse**, que en el celular está en **Más**. La página trae el QR y el enlace del canal para la app de Meshtastic, que dejan configurados la región, el preset, el slot y el canal. Si la red usa una clave propia, se apaga **Clave por defecto** y el QR no se publica: la clave no sale del panel.
 
 ### 8.5 Privacidad y retención

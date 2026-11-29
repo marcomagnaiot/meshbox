@@ -219,6 +219,11 @@ class JoinInfo(_Out):
     )
 
 
+class SiteLinkOut(_Out):
+    label: str
+    url: str = Field(description="https://… o una ruta del sitio (/…)")
+
+
 class Site(_Out):
     name: str
     description: str
@@ -235,6 +240,9 @@ class Site(_Out):
         default_factory=list, description="aviso de privacidad como bloques (sin HTML)"
     )
     join: JoinInfo | None = Field(None, description="ficha «Cómo conectarse»; None si está apagada")
+    links: list[SiteLinkOut] = Field(
+        default_factory=list, description="enlaces destacados de la barra del sitio"
+    )
     public_channels: list[str]
     timezone: str
     language: str

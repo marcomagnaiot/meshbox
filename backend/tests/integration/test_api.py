@@ -388,6 +388,21 @@ async def test_site_privacy_backups(api: Api) -> None:
     assert (await api.pub.get("/api/v1/site")).json()["join"]["url"] is None
     bad = {**cur, "join": {**cur["join"], "region": "XX"}}
     assert (await api.lan.put("/api/v1/admin/site", headers=api.h(), json=bad)).status_code == 422
+    # Enlaces destacados de la barra: páginas propias o direcciones http(s), nunca javascript:.
+    cur["links"] = [
+        {"label": " Informe del récord ", "url": "/informe/"},
+        {"label": "Grupo", "url": "https://t.me/ejemplo"},
+    ]
+    assert (await api.lan.put("/api/v1/admin/site", headers=api.h(), json=cur)).status_code == 200
+    links = (await api.pub.get("/api/v1/site")).json()["links"]
+    assert links == [
+        {"label": "Informe del récord", "url": "/informe/"},
+        {"label": "Grupo", "url": "https://t.me/ejemplo"},
+    ]
+    for url in ("javascript:alert(1)", "//otro.example/x", "ftp://x.example"):
+        bad = {**cur, "links": [{"label": "x", "url": url}]}
+        r = await api.lan.put("/api/v1/admin/site", headers=api.h(), json=bad)
+        assert r.status_code == 422, url
     priv = (await api.lan.get("/api/v1/admin/privacy")).json()
     priv["privacy"]["position_policy"] = "degrade"
     r = await api.lan.put(

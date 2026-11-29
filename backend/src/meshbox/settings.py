@@ -129,6 +129,33 @@ class JoinSettings(BaseModel):
         return v
 
 
+class SiteLink(BaseModel):
+    """Enlace destacado de la barra del sitio: una página propia (ADR 0021) o una dirección."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    label: str = Field(min_length=1, max_length=60)
+    url: str = Field(min_length=1, max_length=500)
+
+    @field_validator("label")
+    @classmethod
+    def _label(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("falta el texto del enlace")
+        return v
+
+    @field_validator("url")
+    @classmethod
+    def _url(cls, v: str) -> str:
+        v = v.strip()
+        if v.startswith("/") and not v.startswith("//"):
+            return v
+        if v.lower().startswith(("https://", "http://")) and len(v) > 8:
+            return v
+        raise ValueError("el enlace tiene que empezar con https:// o con / (página del sitio)")
+
+
 class SiteSettings(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -151,6 +178,7 @@ class SiteSettings(BaseModel):
     links_layer: bool = True
     waypoints_layer: bool = True
     join: JoinSettings = Field(default_factory=JoinSettings)
+    links: list[SiteLink] = Field(default_factory=list, max_length=20)
 
     @field_validator("center")
     @classmethod

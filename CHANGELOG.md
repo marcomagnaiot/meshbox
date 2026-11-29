@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+## [0.9.13] - 2026-11-29
+
+### Agregado
+
+- **Enlaces destacados** en **Sitio y mapa**: texto y dirección (una página del sitio o `https://…`). Se ven en la barra de arriba del sitio, en el menú **Más** del celular y en la paleta de comandos. Las páginas propias se abren con navegación completa y las direcciones de afuera, en otra pestaña.
+- `GET /api/v1/site` suma `links`.
+
+### Corregido
+
+- Un waypoint se descartaba por vencido comparando con la hora del reloj; ahora se compara con la hora del paquete. Al reproducir una grabación vieja, sus waypoints ya no se pierden.
+
 ## [0.9.12] - 2026-11-12
 
 ### Agregado
